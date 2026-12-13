@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ฝนฤดูแล้งโครงการหลวง</title>
+<meta name="description" content="ฝนในพื้นที่ศูนย์โครงการหลวง: เขตฝน และคาดการณ์ฝนหน้าแล้งกับวันที่ฝนเริ่มตกต่อเนื่องหลังปีเอลนีโญและลานีญา">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for Royal Project field staff, calm and clear
+   IDEA a highland rainfall briefing sheet with two pages: the centre's rain zone, and what El Niño / La Niña dry seasons did to its rain
+   PICTURE each tab leads with its chart beside a north map whose dots carry that tab's meaning (zone colour, or drier-than-normal)
+   COLOUR mountain green header field, white ground, zone pastels on the zone tab, sun-baked orange and monsoon blue on the ENSO tab
+   TYPE Prompt for headings and figures + Sarabun for text
+   LAYOUT laptop: green band with title, search and tabs; then sheet left, map + list right; phone stacks title, tabs, sheet, map, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#11241c,#e7efe9);--mute:light-dark(#5a6b63,#9db0a6);--line:light-dark(#e2e8e4,#24322b);--soft:light-dark(#f3f6f4,#16211c);--band:light-dark(#163d2d,#10261c);--bandink:#f2f7f3;--en:light-dark(#d9541a,#ff8a50);--ln:light-dark(#1d6ad0,#6aaeff);--nm:light-dark(#5d6b75,#b8c4cc);--bar:light-dark(#e6ebe8,#26332d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Prompt,Sarabun,system-ui,sans-serif}
+.band{padding-block:clamp(22px,3.4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,3.4vw,44px));padding-bottom:0}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 40px;align-items:end}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.01em;margin:0;font-weight:700}
+.lead{margin:10px 0 0;color:#cfe0d6;max-width:60ch}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:17px;padding:12px 16px 12px 44px;border-radius:12px;border:0;background:#fff;color:#11241c}
+.search input:focus{outline:3px solid #ffb489;outline-offset:2px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.sug{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgb(0 0 0/.18);z-index:9;max-height:330px;overflow:auto}
+.sug button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;font:inherit;padding:10px 16px;border:0;background:none;color:inherit;cursor:pointer}
+.sug button:hover,.sug button.on{background:var(--soft)}
+.sug small{color:var(--mute);white-space:nowrap}
+.tabs{grid-column:1/-1;display:flex;gap:6px;margin-top:8px}
+.tabs a{font-family:Prompt,Sarabun,sans-serif;font-size:17px;font-weight:500;padding:12px 22px;border-radius:12px 12px 0 0;color:#cfe0d6;text-decoration:none;background:rgb(255 255 255/.07)}
+.tabs a:hover{background:rgb(255 255 255/.14);color:#fff}
+.tabs a[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:32px;align-items:start}
+.sheet h2{font-size:clamp(24px,2.8vw,34px);line-height:1.15;margin:0;font-weight:600}
+.where{color:var(--mute);margin:4px 0 16px;font-size:15px}
+.status{border-left:4px solid var(--en);background:color-mix(in srgb,var(--en) 8%,var(--bg));padding:12px 16px;border-radius:6px;margin:0 0 24px;font-size:15px}
+.status b{color:var(--en)}.status a{color:inherit}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--soft);border-radius:12px;margin-bottom:14px}
+.seg button{font:inherit;font-size:15px;padding:8px 14px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgb(0 0 0/.15);font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--ink)}
+#pe .figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+#pe .f .big{font-size:clamp(24px,2.5vw,32px)}
+.f{padding:12px 14px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.f:first-child{padding-left:0}.f:last-child{border-right:0}
+.f .k{font-size:14px;color:var(--mute)}
+.f .big{font-size:clamp(26px,3vw,38px);font-weight:600;line-height:1.1;white-space:nowrap}
+.f .big small{font-size:15px;font-weight:500;color:var(--mute)}
+.f .d{font-size:14px;margin-top:2px}
+#pe .f{cursor:pointer}
+#pe .f.on .k{color:var(--ink);font-weight:600}
+#pe .f.on{box-shadow:inset 0 -3px 0 var(--en)}
+.sum{border:1px solid var(--line);border-top:4px solid var(--sc);border-radius:12px;padding:16px 18px 14px;background:color-mix(in srgb,var(--sc) 4%,var(--bg))}
+.sh{font-family:Prompt,Sarabun,sans-serif;font-size:18px;font-weight:600;margin-bottom:30px}
+.sh small{display:block;font-family:Sarabun,sans-serif;font-size:14px;font-weight:400;color:var(--mute)}
+.tl{position:relative;display:grid;grid-template-columns:3fr 3fr 2fr;gap:3px;height:44px}
+.sg{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;font-size:14px;white-space:nowrap;overflow:hidden}
+.sg.on{background:var(--soft);color:var(--mute);justify-content:flex-end;padding-right:8px;font-size:13px}
+.mk{position:absolute;top:-6px;bottom:-6px;width:0;border-left:3px solid var(--sc)}
+.mk.n{border-left:2px dashed var(--nm)}
+.tg{position:absolute;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;color:var(--sc);top:-26px}
+.tg.n{top:auto;bottom:-46px;color:var(--mute);font-weight:500}
+.tm{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:13px;color:var(--mute);margin:4px 0 0}
+.tm span{text-align:center}
+.sxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.sx{padding:12px 14px 4px;border-right:1px solid var(--line)}.sx:first-child{padding-left:0}.sx:last-child{border-right:0}
+.sx .k{font-size:14px;color:var(--mute)}
+.sx .v{font-family:Prompt,Sarabun,sans-serif;font-size:clamp(19px,1.8vw,23px);font-weight:600;line-height:1.2;margin:2px 0 4px}
+.sx .d{font-size:14.5px}.sx .m{color:var(--mute)}
+.act{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.dn{color:var(--en);font-weight:600}.up{color:var(--ln);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:16px 0 4px}
+.legend label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.legend i{display:inline-block;width:20px;height:4px;border-radius:2px}
+.fig{position:relative;height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.say{margin:10px 0 0;padding:12px 14px;background:var(--soft);border-radius:10px;font-size:15.5px}
+.say ul{margin:0;padding-left:20px}
+h3{font-size:19px;margin:0 0 4px;font-weight:600}
+.cap{font-size:13.5px;color:var(--mute)}
+.mapbox{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:light-dark(#eef3f7,#142029);border:1px solid var(--line);margin-top:8px}
+.mapbox img{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+.dot{position:absolute;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0/.5);cursor:pointer;padding:0}
+.dot:hover{transform:scale(1.3)}
+.dot.sel{width:24px;height:24px;margin:-12px 0 0 -12px;border:4px solid #11241c;box-shadow:0 0 0 2px #fff;z-index:3}
+.tag{position:absolute;transform:translate(-50%,-150%);background:#11241c;color:#fff;font-size:13px;padding:2px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;z-index:4}
+.scale{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:8px 0 14px}
+.scale i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#c2410c,#f59e6b,#eeeae4,#7fb0ee,#1d6ad0)}
+.zkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mute);margin:8px 0 14px}
+.zkey span{display:flex;align-items:center;gap:6px}
+.zkey i{width:12px;height:12px;border-radius:3px;border:1px solid rgb(0 0 0/.25)}
+.rank{max-height:420px;overflow:auto;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 110px 50px;gap:10px;align-items:center;width:100%;padding:7px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14.5px;text-align:left;cursor:pointer}
+.row:hover{background:var(--soft)}.row.sel{background:color-mix(in srgb,var(--en) 12%,var(--bg));font-weight:600}
+.row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .zb{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.track{position:relative;height:10px}
+.track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
+.track b{position:absolute;top:0;height:10px;border-radius:2px}
+.row .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.zrow{grid-template-columns:minmax(0,1fr) auto auto}
+.zh{position:sticky;top:0;background:var(--bg);font-weight:600;font-size:14px;padding:8px 4px 6px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.zh i{width:12px;height:12px;border-radius:3px}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;margin-top:40px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--mute);font-weight:600;font-size:13.5px}
+.scroll{overflow-x:auto}
+.yr{height:230px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0 0;font-size:15px}
+dt{color:var(--mute)}dd{margin:0;font-weight:500}
+.zone{display:inline-block;padding:1px 10px;border-radius:999px;color:#11241c;font-weight:600}
+.zcard{display:flex;gap:16px;align-items:center;padding:14px 16px;border-radius:12px;color:#11241c;margin-top:16px}
+.zcard b{font-family:Prompt,sans-serif;font-size:34px;line-height:1;white-space:nowrap;flex:none}
+.note{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;max-width:100ch}
+.note b{color:var(--ink)}
+@media(max-width:900px){.top .wrap,.main,.lower{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px) and (min-width:601px){#pe .figs{grid-template-columns:repeat(2,minmax(0,1fr))}#pe .f:nth-child(3){padding-left:0}#pe .f:nth-child(2){border-right:0}}
+@media(max-width:600px){.sxs{grid-template-columns:minmax(0,1fr)}.sx,.sx:first-child{padding-left:0;border-right:0;border-bottom:1px solid var(--line)}.sg{font-size:12.5px}.sg.on{color:transparent}.sg b{display:none}.figs,#pe .figs{grid-template-columns:minmax(0,1fr)}.f,.f:first-child{padding-left:0;border-right:0}.fig{height:270px}table{font-size:13.5px}th,td{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 80px 46px}.tabs a{flex:1;text-align:center;padding:11px 8px;font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div>
+    <h1>ฝนในพื้นที่โครงการหลวง</h1>
+    <p class="lead">เลือกศูนย์จากแผนที่ รายชื่อ หรือพิมพ์ค้นหา แล้วเลือกดูเขตฝนของศูนย์ หรือสรุปฝนหน้าแล้งและวันที่ฝนเริ่มตกต่อเนื่องหลังปีเอลนีโญและลานีญา</p>
+  </div>
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5a6b63" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" autocomplete="off" placeholder="พิมพ์ชื่อศูนย์ เช่น อ่างขาง, แม่แฮ หรือชื่อจังหวัด" aria-label="ค้นหาศูนย์โครงการหลวง">
+    <div class="sug" id="sug" hidden></div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <a href="#zone" id="t-zone" role="tab" aria-selected="true">เขตฝน</a>
+    <a href="#enso" id="t-enso" role="tab" aria-selected="false">เอลนีโญ / ลานีญา</a>
+  </nav>
+</div></header>
+
+<main>
+<section id="pz" role="tabpanel" class="band"><div class="wrap main">
+  <section class="sheet" id="zsheet"><p class="cap">กำลังโหลดข้อมูล…</p></section>
+  <aside>
+    <h3>เขตฝนของศูนย์โครงการหลวง</h3>
+    <div class="cap" id="zcap"></div>
+    <div class="mapbox" id="zmap"><img src="north.png" alt="แผนที่เขตฝนภาคเหนือตอนบน"></div>
+    <div class="zkey" id="zkey"></div>
+    <div class="rank" id="zlist"></div>
+  </aside>
+</div></section>
+
+<section id="pe" role="tabpanel" class="band" hidden><div class="wrap">
+  <div class="status"><b>ตอนนี้เป็นเอลนีโญกำลังแรงมาก</b> WMO (พ.ย. 2569) ให้โอกาสคงอยู่ถึง ธ.ค.–ก.พ. เกือบ 100% และถึง มี.ค.–พ.ค. 2570 ราว 80% ฤดูแล้ง 2569/70 จึงใกล้เคียงกลุ่ม “หลังปีเอลนีโญ” ที่สุด · <a href="https://wmo.int/sites/default/files/2026-12/Factsheet-ENSO-Update-November-2026_en.pdf" target="_blank" rel="noopener">WMO ENSO Update</a> · <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" target="_blank" rel="noopener">NOAA CPC</a></div>
+  <div class="main">
+    <section class="sheet" id="sheet"></section>
+    <aside>
+      <h3 id="mh">ศูนย์ไหนฝนลดลงมากที่สุด</h3>
+      <div class="seg" id="mseg" role="group" aria-label="เลือกสิ่งที่แสดงบนแผนที่" style="margin:6px 0 4px"></div>
+      <div class="cap" id="mcap"></div>
+      <div class="mapbox" id="map"><img src="north.png" alt="แผนที่เขตฝนภาคเหนือตอนบน"></div>
+      <div class="scale"><span id="sl">แห้งกว่าปกติ</span><i></i><span id="sr">ฝนมากกว่า</span></div>
+      <div class="rank" id="rank"></div>
+    </aside>
+  </div>
+  <div class="lower">
+    <div>
+      <h3 id="cth">ฤดูแล้งหลังปีเอลนีโญแต่ละครั้ง</h3>
+      <div class="cap">ฝนรวม (มม.) และวันที่ฝนเริ่มตกต่อเนื่องในปีถัดไป ที่ศูนย์นี้ · ตัวหนา = ครั้งล่าสุด · สีส้ม = ฝนต่ำกว่าค่ากลางปกติ หรือเริ่มตกต่อเนื่องช้ากว่าค่าเฉลี่ยปกติ</div>
+      <div class="scroll"><table id="cases"></table></div>
+    </div>
+    <div>
+      <h3 id="yrh">ฝน พ.ย.–ม.ค. ทุกฤดูแล้ง 2539/40–2567/68</h3>
+      <div class="cap"><span style="color:var(--en)">■</span> หลังปีเอลนีโญ <span style="color:var(--ln)">■</span> หลังปีลานีญา <span style="color:var(--nm);opacity:.55">■</span> หลังปีปกติ · เส้นประ = ค่ากลางหลังปีปกติ</div>
+      <div class="fig yr" id="yr"></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band" style="padding-top:0"><div class="wrap"><div class="note">
+<b>ข้อมูล</b> ฝนดาวเทียม CHIRPS v2.0 ปี 2539–2568 (1996–2025) ของช่องกริดขนาดประมาณ 5.5 × 5.5 กม. ที่ศูนย์ตั้งอยู่ จึงเป็นค่าเฉลี่ยของพื้นที่ ไม่ใช่ค่าที่วัดที่ศูนย์ เขตฝนมาจากแผนที่เขตฝน 7 เขตที่ตรวจสอบกับสถานีกรมอุตุนิยมวิทยาแล้ว วันที่ฝนเริ่มตกต่อเนื่องและหยุดหาด้วยวิธีผลสะสมของค่าผิดปกติ (cumulative anomaly) ซึ่งไม่ใช่การประกาศเข้าสู่ฤดูฝนหรือสิ้นสุดฤดูฝนของกรมอุตุนิยมวิทยา
+<br><b>เอลนีโญ / ลานีญา</b> ค่า ONI (NOAA) เฉลี่ย มิ.ย.–พ.ย. ของฤดูฝน: ตั้งแต่ +0.5 = เอลนีโญ, ตั้งแต่ −0.5 ลงไป = ลานีญา, นอกนั้น = ปกติ แล้วดูฝนฤดูแล้งที่ตามมา (พ.ย. ถึง มิ.ย. ปีถัดไป) และวันที่ฝนเริ่มตกต่อเนื่องในปีถัดไป ซึ่งหาแยกทีละปีด้วยวิธีผลสะสมของค่าผิดปกติจากข้อมูลรายห้าวัน (ละเอียดราว 5 วัน) <span id="yrs"></span>
+หลังปีเอลนีโญมีเพียง 6 ครั้ง จึงแสดงทั้งค่าเฉลี่ยและจำนวนครั้งที่ต่ำกว่าปกติ (ฝนต่ำกว่าค่ากลาง หรือฝนเริ่มตกต่อเนื่องช้ากว่าค่าเฉลี่ย ของฤดูแล้งหลังปีปกติ 15 ครั้ง) ใช้ประกอบการวางแผน ไม่ใช่การพยากรณ์ และเป็นข้อมูลฝนอย่างเดียว ไม่รวมอุณหภูมิ หมอกควัน หรือน้ำในแหล่งเก็บกัก
+<br>ภาควิชาพืชสวน คณะเกษตร กำแพงแสน มหาวิทยาลัยเกษตรศาสตร์
+</div></div></footer>
+
+<script>
+{
+const TH=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const DM=["พ.ย.","ธ.ค.","ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย."];
+const ZC=["#9bbfea","#f4b09a","#f6d68a","#98d8bd","#c3de96","#f6bdd3","#c4b3e8"];
+const ZD=["#4f86c6","#d9603b","#c99a1c","#2f9e74","#6f9a2c","#c9578a","#7b62c4"];
+const MB={x0:97.45,x1:101.05,y0:17.0,y1:20.6};
+const MET={nj:{l:"ฝนต้นหน้าแล้ง",r:"พ.ย.–ม.ค.",i:[0,1,2]},fa:{l:"ฝนปลายหน้าแล้ง",r:"ก.พ.–เม.ย.",i:[3,4,5]},on:{l:"ฝนเริ่มตกต่อเนื่อง",r:"ปีถัดไป",i:[]}};
+const RM=["nj","fa"];
+const ML=[31,28,31,30,31,30,31,31,30,31,30,31];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const sum=a=>a.reduce((s,v)=>s+v,0),avg=a=>a.length?sum(a)/a.length:0;
+const med=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2};
+const SL=y=>`${y+543}/${String((y+544)%100).padStart(2,"0")}`;
+const pc=p=>(p>=0?"+":"−")+Math.abs(p).toFixed(0)+"%";
+const mpos=t=>{const [d,m]=String(t).split(" ");const k=TH.indexOf(m);return k<0?null:k+(+d-.5)/ML[k]};
+const dstr=d=>{d=Math.round(d);let k=0;while(k<11&&d>=ML[k]){d-=ML[k];k++}return `${d+1} ${TH[k]}`};
+const dd=x=>(x>=0?"ช้ากว่า ":"เร็วกว่า ")+Math.abs(x).toFixed(0)+" วัน";
+const doy=t=>{const [d,m]=String(t).split(" ");const k=TH.indexOf(m);return sum(ML.slice(0,k))+(+d)};
+const short=n=>n.replace("ศูนย์พัฒนาโครงการหลวง","ศูนย์ฯ ").replace("สถานีวิจัยเกษตรหลวง","สถานีฯ ").replace("สถานีเกษตรหลวง","สถานีฯ ").replace("ศูนย์วิจัยและพัฒนาการเกษตรโครงการหลวง","ศูนย์วิจัยฯ").replace("สถาบันการเรียนรู้มูลนิธิโครงการหลวง","สถาบันการเรียนรู้").replace("สถานีวิจัยการเกษตรและพัฒนาโครงการหลวง","สถานีวิจัยฯ ").replace("สถานีวิจัยโครงการหลวง","สถานีวิจัยฯ ").replace(/\s+/g," ").trim();
+function col(p){const t=Math.max(-1,Math.min(1,p/40));const A=t<0?[[238,234,228],[194,65,12]]:[[238,234,228],[29,106,208]];const k=Math.abs(t);return `rgb(${A[0].map((v,i)=>Math.round(v+(A[1][i]-v)*k)).join(",")})`}
+let D,S=[],cur=null,met="nj",sc="en",tab="zone",show={nm:true,en:true,ln:true};
+const $=id=>document.getElementById(id);
+function prep(){const M=D.meta,n=S[0].ds.length,ok=y=>y-M.S0>=0&&y-M.S0<n;
+  const G={nm:M.NE.filter(ok),en:M.EN.filter(ok),ln:M.LN.filter(ok)};
+  S.forEach((s,i)=>{s.i=i;s.sh=short(s.n);s.G={};
+    for(const k in G){const A=G[k].map(y=>s.ds[y-M.S0]);s.G[k]={Y:G[k],A,m:DM.map((_,j)=>avg(A.map(r=>r[j])))}}
+    const og=Y=>Y.map(y=>s.o[y+1-M.S0]);const on={n:og(G.nm),e:og(G.en),l:og(G.ln)};const omd=med(on.n);
+    s.ON={...on,md:omd,mn:avg(on.n),me:avg(on.e),ml:avg(on.l),de:avg(on.e)-avg(on.n),dl:avg(on.l)-avg(on.n),ce:on.e.filter(v=>v>avg(on.n)).length,cl:on.l.filter(v=>v>avg(on.n)).length};
+    s.M={};for(const m of RM){const f=r=>sum(MET[m].i.map(j=>r[j]));const nv=s.G.nm.A.map(f),md=med(nv),na=avg(nv);
+      const e=avg(s.G.en.A.map(f)),l=avg(s.G.ln.A.map(f));s.M[m]={f,n:na,md,e,l,pe:(e/na-1)*100,pl:(l/na-1)*100,ce:s.G.en.A.filter(r=>f(r)<md).length,cl:s.G.ln.A.filter(r=>f(r)<md).length}}});
+}
+/* ---------- shared map ---------- */
+function drawMap(el,colour,title){el.querySelectorAll(".dot,.tag").forEach(x=>x.remove());
+  S.filter(s=>s.la>=MB.y0).sort((a,b)=>(a===cur)-(b===cur)).forEach(s=>{const b=document.createElement("button");b.className="dot"+(s===cur?" sel":"");
+    b.style.left=((s.lo-MB.x0)/(MB.x1-MB.x0)*100)+"%";b.style.top=((MB.y1-s.la)/(MB.y1-MB.y0)*100)+"%";b.style.background=colour(s);
+    b.title=title(s);b.setAttribute("aria-label",s.sh);b.onclick=()=>pick(s.i);el.appendChild(b);
+    if(s===cur){const t=document.createElement("span");t.className="tag";t.textContent=s.sh;t.style.left=b.style.left;t.style.top=b.style.top;el.appendChild(t)}});
+}
+const outN=()=>S.filter(s=>s.la<MB.y0).length;
+/* ---------- zone tab ---------- */
+function zoneTab(){const s=cur,z=D.meta.ZONES[s.z-1],ann=sum(s.a),pk=s.a.indexOf(Math.max(...s.a));
+  const len=doy(s.ce)-doy(s.on),zlen=doy(z.ce)-doy(z.on),dz=(ann/z.ann-1)*100,wet=sum(s.a.slice(4,10));
+  $("zsheet").innerHTML=`<h2>${esc(s.n)}</h2>
+  <div class="where">จ.${esc(s.p)} · สูงประมาณ ${fmt(s.el)} ม. · ${s.la.toFixed(3)}°N ${s.lo.toFixed(3)}°E</div>
+  <div class="figs">
+    <div class="f"><div class="k">ฝนเฉลี่ยทั้งปี</div><div class="big">${fmt(ann)} <small>มม.</small></div><div class="d">${dz>=0?"มากกว่า":"น้อยกว่า"}ค่าเฉลี่ยเขต ${Math.abs(dz).toFixed(0)}%</div><div class="d" style="color:var(--mute)">ระดับฝน ${esc(s.rc)} มม.</div></div>
+    <div class="f"><div class="k">เดือนฝนชุกที่สุด</div><div class="big">${TH[pk]}</div><div class="d">${fmt(s.a[pk])} มม.</div><div class="d" style="color:var(--mute)">พื้นที่ย่อยในเขตพีค ${TH[s.sp]}</div></div>
+    <div class="f"><div class="k">ช่วงฝนตกต่อเนื่อง (เฉลี่ย)</div><div class="big" style="font-size:clamp(22px,2.4vw,30px)">${esc(s.on)} – ${esc(s.ce)}</div><div class="d">ยาวประมาณ ${len} วัน</div><div class="d" style="color:var(--mute)">ฝน พ.ค.–ต.ค. ${(wet/ann*100).toFixed(0)}% ของทั้งปี</div></div>
+  </div>
+  <div class="legend"><span style="display:flex;align-items:center;gap:7px"><i style="display:inline-block;width:12px;height:12px;background:${ZD[s.z-1]}"></i>ฝนเฉลี่ยรายเดือน 2539–2568 (มม.)</span><span style="display:flex;align-items:center;gap:7px;color:var(--mute)"><i style="display:inline-block;width:16px;height:10px;background:${ZC[s.z-1]};opacity:.5"></i>ช่วงฝนตกต่อเนื่องเฉลี่ย</span></div>
+  <div class="fig" id="zfig"></div>
+  <div class="zcard" style="background:${ZC[s.z-1]}"><b>เขต ${s.z}</b><div>ฝนชุกสุดของเขต <strong>${TH[z.peak]}</strong> · ฝนเฉลี่ยทั้งเขต ${fmt(z.ann)} มม./ปี<br>ช่วงฝนตกต่อเนื่องของเขต ${esc(z.on)} – ${esc(z.ce)} (ประมาณ ${zlen} วัน)</div></div>
+  <dl><dt>ความมั่นใจของเขต</dt><dd>${s.st.toFixed(2)} ${s.st<0.6?'<span class="dn">· อยู่ใกล้รอยต่อเขต ลักษณะฝนอาจคล้ายเขตข้างเคียง</span>':"· อยู่ในเขตชัดเจน"}</dd></dl>`;
+  zchart();
+  drawMap($("zmap"),s=>ZD[s.z-1],s=>`${s.sh} เขต ${s.z}`);
+  const zs=[...new Set(S.map(s=>s.z))].sort();
+  $("zcap").textContent=`สีจุด = เขตฝน · สีพื้นเข้ม = ฝนมาก · เส้นประ = พื้นที่ย่อยตามเดือนพีค · อีก ${outN()} แห่งอยู่นอกแผนที่`;
+  $("zkey").innerHTML=zs.map(k=>{const Z=D.meta.ZONES[k-1];return `<span><i style="background:${ZD[k-1]}"></i>เขต ${k} พีค ${TH[Z.peak]} ${fmt(Z.ann)} มม.</span>`}).join("");
+  $("zlist").innerHTML=zs.map(k=>`<div class="zh"><i style="background:${ZD[k-1]}"></i>เขต ${k} (${S.filter(s=>s.z===k).length} แห่ง)</div>`+S.filter(s=>s.z===k).sort((a,b)=>(a.a.indexOf(Math.max(...a.a))-b.a.indexOf(Math.max(...b.a)))||(sum(b.a)-sum(a.a))).map(s=>`<button class="row zrow${s===cur?" sel":""}" data-i="${s.i}"><span class="nm">${esc(s.sh)}</span><span class="v" style="color:var(--mute)">พีค ${TH[s.a.indexOf(Math.max(...s.a))]}</span><span class="v">${fmt(sum(s.a))} มม.</span></button>`).join("")).join("");
+  $("zlist").querySelectorAll(".row").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function zchart(){const el=$("zfig");if(!el||!el.clientWidth)return;const s=cur,W=el.clientWidth,H=el.clientHeight,m={l:44,r:10,t:24,b:30};
+  const top=Math.ceil(Math.max(...s.a)*1.15/50)*50,cw=(W-m.l-m.r)/12,X=i=>m.l+(i+.5)*cw,Y=v=>m.t+(1-v/top)*(H-m.t-m.b),bw=cw*.62,pk=s.a.indexOf(Math.max(...s.a));
+  const step=top<=300?50:top<=600?100:200;let g="";
+  const a=mpos(s.on),b=mpos(s.ce);if(a!=null&&b!=null&&b>a)g+=`<rect x="${m.l+a*cw}" y="${m.t-18}" width="${(b-a)*cw}" height="${H-m.t-m.b+18}" fill="${ZC[s.z-1]}" opacity=".35" rx="6"/><text x="${m.l+a*cw+6}" y="${m.t-5}" font-size="13" fill="var(--ink)">ฝนตกต่อเนื่อง ${esc(s.on)} – ${esc(s.ce)}</text>`;
+  for(let v=0;v<=top;v+=step)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`;
+  g+=s.a.map((v,i)=>`<rect x="${X(i)-bw/2}" y="${Y(v)}" width="${bw}" height="${Y(0)-Y(v)}" fill="${ZD[s.z-1]}" opacity="${i===pk?1:.6}" rx="3"><title>${TH[i]} ${fmt(v)} มม.</title></rect>`).join("");
+  g+=`<text x="${X(pk)}" y="${Y(s.a[pk])-6}" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink)">${fmt(s.a[pk])}</text>`;
+  g+=TH.map((t,i)=>(W<480&&i%2)?"":`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--mute)">${t}</text>`).join("");
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ฝนเฉลี่ยรายเดือน">${g}</svg>`;
+}
+/* ---------- ENSO tab ---------- */
+const SCN={en:{l:"หลังปีเอลนีโญ",c:"var(--en)"},ln:{l:"หลังปีลานีญา",c:"var(--ln)"}};
+const P=(s,m)=>m==="on"?-(sc==="en"?s.ON.de:s.ON.dl)*2.5:(sc==="en"?s.M[m].pe:s.M[m].pl);
+const rainV=q=>{const p=Math.round(q);return p<=-25?"น้อยกว่าปกติมาก":p<=-10?"น้อยกว่าปกติ":p<10?"ใกล้เคียงปกติ":p<25?"มากกว่าปกติ":"มากกว่าปกติมาก"};
+const onV=d=>Math.abs(d)<4?"ใกล้เคียงปกติ":d>0?`ช้ากว่าปกติ ${d.toFixed(0)} วัน`:`เร็วกว่าปกติ ${(-d).toFixed(0)} วัน`;
+const xp=d=>{d=Math.round(d);let k=0;while(k<11&&d>=ML[k]){d-=ML[k];k++}return (((k+2)%12)+d/ML[k])/8*100};
+function ensoTab(){sheet();
+  $("mseg").innerHTML=Object.keys(MET).map(m=>`<button data-m="${m}" aria-pressed="${m===met}">${m==="on"?MET[m].l:"ฝน "+MET[m].r}</button>`).join("");
+  $("mseg").querySelectorAll("button").forEach(b=>b.onclick=()=>{met=b.dataset.m;ensoTab()});
+  const on=met==="on";drawMap($("map"),s=>col(P(s,met)),s=>`${s.sh} ${on?onV(sc==="en"?s.ON.de:s.ON.dl):pc(P(s,met))}`);
+  $("mh").textContent=on?`ศูนย์ไหนฝนเริ่มตกต่อเนื่องช้าที่สุด${SCN[sc].l}`:`ศูนย์ไหนฝน ${MET[met].r} ${sc==="en"?"ลดลง":"เปลี่ยน"}มากที่สุด${SCN[sc].l}`;
+  $("mcap").textContent=`สีจุด = ${MET[met].l} ${SCN[sc].l} เทียบกับปกติ · อีก ${outN()} แห่งอยู่นอกแผนที่ (ดูในรายชื่อ)`;
+  $("sl").textContent=on?"เริ่มช้ากว่าปกติ":"ฝนน้อยกว่าปกติ";$("sr").textContent=on?"เริ่มเร็วกว่า":"ฝนมากกว่า";
+  rank();lower();
+}
+function sheet(){const s=cur,G=s.G[sc],n=G.Y.length,O=s.ON,od=sc==="en"?O.de:O.dl,om=sc==="en"?O.me:O.ml,oc=sc==="en"?O.ce:O.cl;
+  const seg=(m,lab)=>{const x=s.M[m],p=sc==="en"?x.pe:x.pl,v=sc==="en"?x.e:x.l,c=sc==="en"?x.ce:x.cl,bg=col(p),dark=Math.abs(p)>22;
+    return {bar:`<div class="sg" style="background:${bg};color:${dark?"#fff":"#11241c"}">${MET[m].r} <b>${pc(p)}</b></div>`,
+      card:`<div class="sx"><div class="k">${lab} (${MET[m].r})</div><div class="v" style="color:${Math.round(p)<=-10?"var(--en)":Math.round(p)>=10?"var(--ln)":"var(--ink)"}">${rainV(p)}${Math.abs(Math.round(p))>=10?` (${Math.abs(Math.round(p))}%)`:""}</div><div class="d">เฉลี่ย <b>${fmt(v)} มม.</b> ปกติ ${fmt(x.n)} มม.${Math.abs(Math.round(p))<10?` (${pc(p)})`:""}</div><div class="d m">${p<0?`ต่ำกว่าปกติ ${c}`:`ต่ำกว่าปกติเพียง ${c}`} ใน ${n} ครั้ง</div></div>`}};
+  const A=seg("nj","ฝนต้นหน้าแล้ง"),B=seg("fa","ฝนปลายหน้าแล้ง");
+  const oc2=`<div class="sx"><div class="k">ฝนเริ่มตกต่อเนื่อง</div><div class="v" style="color:${od>=4?"var(--en)":od<=-4?"var(--ln)":"var(--ink)"}">ราว ${dstr(om)}</div><div class="d"><b>${onV(od)}</b> ปกติ ${dstr(O.mn)}</div><div class="d m">เริ่มช้ากว่าปกติ ${oc} ใน ${n} ครั้ง</div></div>`;
+  const pp=m=>Math.round(sc==="en"?s.M[m].pe:s.M[m].pl),parts=[];
+  if(pp("nj")<=-10)parts.push(`ฝน พ.ย.–ม.ค. น้อยกว่าปกติ ${-pp("nj")}%`);
+  if(pp("fa")<=-10)parts.push(`ฝน ก.พ.–เม.ย. น้อยกว่าปกติ ${-pp("fa")}%`);
+  if(od>=4)parts.push(`ฝนเริ่มตกต่อเนื่องช้าไปเป็นราว <b>${dstr(om)}</b>`);
+  const act=parts.length?`<b>ควรระวังเรื่องน้ำ:</b> ${parts.join(" · ")}${od>=4?" ควรวางแผนน้ำให้พอใช้ถึงช่วงนั้น":""}`:"ไม่มีช่วงที่ฝนน้อยกว่าปกติหรือเริ่มตกต่อเนื่องช้าอย่างชัดเจน";
+  const head=sc==="en"?`คาดการณ์ฤดูแล้ง 2569/70 ของศูนย์นี้ <small>จากฤดูแล้งหลังปีเอลนีโญ ${n} ครั้งที่ผ่านมา</small>`:`ฤดูแล้งหลังปีลานีญา ศูนย์นี้มักเจอ <small>จาก ${n} ครั้งที่ผ่านมา</small>`;
+  $("sheet").innerHTML=`<h2>${esc(s.n)}</h2>
+  <div class="where">จ.${esc(s.p)} · สูงประมาณ ${fmt(s.el)} ม. · <span class="zone" style="background:${ZC[s.z-1]}">เขตฝน ${s.z}</span></div>
+  <div class="seg" id="scn" role="group" aria-label="เลือกสถานการณ์">${Object.keys(SCN).map(k=>`<button data-s="${k}" aria-pressed="${k===sc}">${SCN[k].l}${k==="en"?" (ปีนี้)":""}</button>`).join("")}</div>
+  <div class="sum" style="--sc:${SCN[sc].c}">
+    <div class="sh">${head}</div>
+    <div class="tl">${A.bar}${B.bar}<div class="sg on">ฝนเริ่มตกต่อเนื่อง</div>
+      <i class="mk n" style="left:${xp(O.mn)}%"></i><i class="mk s" style="left:${xp(om)}%"></i>
+      <span class="tg s" style="left:${xp(om)}%">${dstr(om)}</span><span class="tg n" style="left:${xp(O.mn)}%">ปกติ ${dstr(O.mn)}</span></div>
+    <div class="tm">${DM.map(t=>`<span>${t}</span>`).join("")}</div>
+    <div class="sxs">${A.card}${B.card}${oc2}</div>
+    <p class="act">${act}<br><span style="color:var(--mute);font-size:14px">${sc==="en"?"คาดการณ์จากสถิติฝนในอดีต ไม่ใช่การพยากรณ์อากาศรายวัน ควรติดตามประกาศของกรมอุตุนิยมวิทยาประกอบ":"ค่าเฉลี่ยจากสถิติฝนในอดีต"}</span></p>
+  </div>
+  <h3 style="margin-top:28px">ฝนรายเดือน พ.ย.–มิ.ย. และวันที่ฝนเริ่มตกต่อเนื่อง</h3>
+  <div class="cap">เส้นทึบ = ฝนเฉลี่ยรายเดือน · เส้นประแนวตั้ง = วันที่ฝนเริ่มตกต่อเนื่องเฉลี่ยของแต่ละกลุ่ม</div>
+  <div class="legend">${[["nm","หลังปีปกติ",s.G.nm.Y.length],["en","หลังปีเอลนีโญ",s.G.en.Y.length],["ln","หลังปีลานีญา",s.G.ln.Y.length]].map(([k,l,c])=>`<label><input type="checkbox" data-k="${k}" ${show[k]?"checked":""}><i style="background:var(--${k})"></i>${l} (${c})</label>`).join("")}<span style="display:flex;align-items:center;gap:7px;color:var(--mute)"><i style="display:inline-block;width:12px;height:12px;background:var(--bar)"></i>เฉลี่ยทุกปี</span></div>
+  <div class="fig" id="fig"></div>`;
+  $("scn").querySelectorAll("button").forEach(b=>b.onclick=()=>{sc=b.dataset.s;ensoTab()});
+  $("sheet").querySelectorAll(".legend input").forEach(c=>c.addEventListener("change",()=>{show[c.dataset.k]=c.checked;chart()}));
+  chart();
+}
+function chart(){const el=$("fig");if(!el||!el.clientWidth)return;const s=cur,W=el.clientWidth,H=el.clientHeight,m={l:44,r:12,t:22,b:30},n=8;
+  const all=DM.map((_,j)=>avg(s.ds.map(r=>r[j])));
+  const ser=["nm","ln","en"].filter(k=>show[k]).map(k=>[k,s.G[k].m]);
+  const top=Math.ceil(Math.max(50,...all,...["nm","en","ln"].flatMap(k=>s.G[k].m))/50)*50;
+  const cw=(W-m.l-m.r)/n,X=i=>m.l+(i+.5)*cw,Y=v=>m.t+(1-v/top)*(H-m.t-m.b),bw=cw*.58;
+  const step=top<=200?25:top<=400?50:100;let g="";
+  {[["nm",s.ON.mn,"ปกติ"],["en",s.ON.me,"หลังเอลนีโญ"],["ln",s.ON.ml,"หลังลานีญา"]].filter(([k])=>show[k]).sort((a,b)=>a[1]-b[1]).forEach(([k,d,l],j)=>{const x=m.l+xp(d)/100*(W-m.l-m.r);g+=`<line x1="${x}" x2="${x}" y1="${m.t-4}" y2="${H-m.b}" stroke="var(--${k})" stroke-width="2" stroke-dasharray="5 4"/><text x="${x-4}" y="${m.t+12+j*17}" text-anchor="end" font-size="13" font-weight="600" fill="var(--${k})">${l} ${dstr(d)}</text>`})}
+  for(let v=0;v<=top;v+=step)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`;
+  g+=all.map((v,i)=>`<rect x="${X(i)-bw/2}" y="${Y(v)}" width="${bw}" height="${Y(0)-Y(v)}" fill="var(--bar)" rx="3"><title>เฉลี่ยทุกปี ${DM[i]} ${fmt(v)} มม.</title></rect>`).join("");
+  g+=ser.map(([k,a])=>`<polyline fill="none" stroke="var(--${k})" stroke-width="${k===sc?3.5:2.2}" stroke-linejoin="round" points="${a.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`+a.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${k===sc?4.5:3.4}" fill="var(--${k})"><title>${DM[i]} ${fmt(v)} มม.</title></circle>`).join("")).join("");
+  g+=DM.map((t,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--mute)">${t}</text>`).join("");
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ฝนรายเดือน พ.ย. ถึง มิ.ย.">${g}</svg>`;
+}
+function rank(){const L=[...S].sort((a,b)=>P(a,met)-P(b,met));
+  $("rank").innerHTML=L.map(s=>{const p=P(s,met),w=Math.min(50,Math.abs(p)/40*50),d=sc==="en"?s.ON.de:s.ON.dl;return `<button class="row${s===cur?" sel":""}" data-i="${s.i}"><span class="nm"><span class="zb" style="background:${ZC[s.z-1]}"></span>${esc(s.sh)}</span><span class="track"><b style="${p<0?"right:50%":"left:50%"};width:${w}%;background:${col(p)}"></b></span><span class="v ${p<0?"dn":"up"}">${met==="on"?(d>=0?"+":"−")+Math.abs(d).toFixed(0)+" วัน":pc(p)}</span></button>`}).join("");
+  $("rank").querySelectorAll(".row").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function lower(){const s=cur,G=s.G[sc],last=Math.max(...G.Y),a=s.M.nj,b=s.M.fa,OA=sc==="en"?s.ON.e:s.ON.l;
+  $("cth").textContent=`ฤดูแล้ง${SCN[sc].l}แต่ละครั้ง`;
+  $("cases").innerHTML=`<thead><tr><th>ฤดูแล้ง</th><th>พ.ย.–ม.ค.</th><th>ก.พ.–เม.ย.</th><th>ฝนเริ่มตกต่อเนื่อง</th></tr></thead><tbody>${G.Y.map((yy,j)=>{const r=G.A[j],o=OA[j];return `<tr${yy===last?' style="font-weight:700"':""}><td>${SL(yy)}</td><td class="${a.f(r)<a.md?"dn":""}">${fmt(a.f(r))}</td><td class="${b.f(r)<b.md?"dn":""}">${fmt(b.f(r))}</td><td class="${o>s.ON.mn?"dn":""}">${dstr(o)}</td></tr>`}).join("")}<tr style="color:var(--mute)"><td>ปกติ (เฉลี่ย)</td><td>${fmt(a.n)}</td><td>${fmt(b.n)}</td><td>${dstr(s.ON.mn)}</td></tr></tbody>`;
+  $("yrh").textContent=met==="on"?"วันที่ฝนเริ่มตกต่อเนื่องแต่ละปี เทียบค่าเฉลี่ยปกติ (วัน)":`ฝน ${MET[met].r} ทุกฤดูแล้ง 2539/40–2567/68`;
+  years();
+}
+function years(){const el=$("yr");if(!el||!el.clientWidth||!cur)return;if(met==="on")return yon(el);const M=D.meta,s=cur,f=s.M[met].f,v=s.ds.map(f),W=el.clientWidth,H=el.clientHeight,m={l:44,r:8,t:12,b:26},n=v.length;
+  const top=Math.ceil(Math.max(50,...v)/50)*50,cw=(W-m.l-m.r)/n,X=i=>m.l+i*cw,Y=q=>m.t+(1-q/top)*(H-m.t-m.b),bw=cw*.74;
+  const c=y=>M.EN.includes(y)?"var(--en)":M.LN.includes(y)?"var(--ln)":"var(--nm)";
+  const st=top<=150?25:top<=300?50:top<=600?100:200;let g="";
+  for(let q=0;q<=top;q+=st)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(q)+4}" text-anchor="end" font-size="13" fill="var(--mute)">${fmt(q)}</text>`;
+  g+=v.map((q,i)=>{const y=M.S0+i;return `<rect x="${X(i)+cw*.13}" y="${Y(q)}" width="${bw}" height="${Y(0)-Y(q)}" fill="${c(y)}" opacity="${M.EN.includes(y)||M.LN.includes(y)?1:.4}" rx="2"><title>${SL(y)} ${fmt(q)} มม.</title></rect>`+(i%(W<560?10:5)===0?`<text x="${X(i)+cw/2}" y="${H-7}" text-anchor="middle" font-size="13" fill="var(--mute)">${SL(y)}</text>`:"")}).join("");
+  const md=s.M[met].md;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(md)}" y2="${Y(md)}" stroke="var(--ink)" stroke-dasharray="5 4"/><text x="${W-m.r}" y="${Y(md)-6}" text-anchor="end" font-size="13" fill="var(--ink)">ค่ากลางปกติ ${fmt(md)}</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+function yon(el){const M=D.meta,s=cur,n=s.ds.length,v=Array.from({length:n},(_,i)=>s.o[i+1]-s.ON.mn),W=el.clientWidth,H=el.clientHeight,m={l:44,r:8,t:14,b:26};
+  const mx=Math.ceil(Math.max(10,...v.map(Math.abs))/10)*10,cw=(W-m.l-m.r)/n,X=i=>m.l+i*cw,Y=q=>m.t+(1-(q+mx)/(2*mx))*(H-m.t-m.b),bw=cw*.74;
+  const c=y=>M.EN.includes(y)?"var(--en)":M.LN.includes(y)?"var(--ln)":"var(--nm)";let g="";
+  for(let q=-mx;q<=mx;q+=mx/2)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(q)}" y2="${Y(q)}" stroke="${q===0?"var(--ink)":"var(--line)"}" ${q===0?'stroke-dasharray="5 4"':""}/><text x="${m.l-8}" y="${Y(q)+4}" text-anchor="end" font-size="13" fill="var(--mute)">${q>0?"+":""}${q}</text>`;
+  g+=v.map((q,i)=>{const y=M.S0+i;return `<rect x="${X(i)+cw*.13}" y="${Math.min(Y(q),Y(0))}" width="${bw}" height="${Math.abs(Y(q)-Y(0))}" fill="${c(y)}" opacity="${M.EN.includes(y)||M.LN.includes(y)?1:.4}" rx="2"><title>หลังฤดูแล้ง ${SL(y)}: ฝนเริ่มตกต่อเนื่อง ${dstr(s.o[i+1])} (${onV(q)})</title></rect>`+(i%(W<560?10:5)===0?`<text x="${X(i)+cw/2}" y="${H-7}" text-anchor="middle" font-size="13" fill="var(--mute)">${SL(y)}</text>`:"")}).join("");
+  g+=`<text x="${W-m.r}" y="${m.t+10}" text-anchor="end" font-size="13" fill="var(--mute)">บน = เริ่มช้ากว่า · เฉลี่ยหลังปีปกติ ${dstr(s.ON.mn)}</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+/* ---------- tabs, picking, search ---------- */
+function render(){if(!cur)return;$("pz").hidden=tab!=="zone";$("pe").hidden=tab!=="enso";
+  $("t-zone").setAttribute("aria-selected",tab==="zone");$("t-enso").setAttribute("aria-selected",tab==="enso");
+  if(tab==="zone")zoneTab();else ensoTab();}
+function route(){tab=location.hash==="#enso"?"enso":"zone";render()}
+window.addEventListener("hashchange",route);
+function pick(i){cur=S[i];$("q").value="";try{localStorage.setItem("rp-dry",String(i))}catch(e){}render()}
+const q=$("q"),sug=$("sug");let hi=-1;
+const norm=t=>t.toLowerCase().replace(/ศูนย์พัฒนาโครงการหลวง|สถานีวิจัยเกษตรหลวง|สถานีเกษตรหลวง|ศูนย์ฯ|สถานีฯ|โครงการหลวง/g," ").replace(/\s+/g," ").trim();
+function drawSug(){const k=norm(q.value);if(!k){sug.hidden=true;return}
+  const L=S.filter(s=>(norm(s.n)+" "+s.p).includes(k));hi=-1;
+  sug.innerHTML=L.length?L.map(s=>`<button data-i="${s.i}"><span>${esc(s.sh)}</span><small>จ.${esc(s.p)} · เขต ${s.z}</small></button>`).join(""):'<p style="margin:0;padding:12px 16px;color:var(--mute)">ไม่พบชื่อนี้ ลองพิมพ์บางส่วนของชื่อหรือชื่อจังหวัด</p>';sug.hidden=false}
+q.addEventListener("input",drawSug);
+q.addEventListener("keydown",e=>{const b=[...sug.querySelectorAll("button")];
+  if(e.key==="ArrowDown"){hi=Math.min(hi+1,b.length-1);e.preventDefault()}else if(e.key==="ArrowUp"){hi=Math.max(hi-1,0);e.preventDefault()}
+  else if(e.key==="Enter"){const t=b[hi<0?0:hi];if(t){pick(+t.dataset.i);sug.hidden=true;q.blur()}e.preventDefault();return}else if(e.key==="Escape"){sug.hidden=true;return}
+  b.forEach((x,j)=>x.classList.toggle("on",j===hi))});
+sug.addEventListener("mousedown",e=>{const b=e.target.closest("button");if(b){e.preventDefault();pick(+b.dataset.i);sug.hidden=true;q.blur()}});
+q.addEventListener("blur",()=>setTimeout(()=>sug.hidden=true,150));
+const ro=new ResizeObserver(()=>{if(cur){zchart();chart();years()}});ro.observe(document.body);
+fetch("data.json").then(r=>r.json()).then(j=>{D=j;S=j.sites;prep();
+  $("yrs").textContent=`· หลังปีเอลนีโญ: ${D.meta.EN.map(SL).join(", ")} · หลังปีลานีญา: ${D.meta.LN.map(SL).join(", ")}.`;
+  let i=S.findIndex(s=>s.n.includes("อ่างขาง"));try{const v=localStorage.getItem("rp-dry");if(v!==null&&S[+v])i=+v}catch(e){}
+  cur=S[i<0?0:i];route();
+}).catch(()=>{$("zsheet").innerHTML='<p class="cap">โหลดข้อมูลไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง</p>'});
+}
+</script>
+
+</body>
+</html>
