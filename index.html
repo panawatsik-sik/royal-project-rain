@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ฝนฤดูแล้งโครงการหลวง</title>
-<meta name="description" content="ฝนในพื้นที่ศูนย์โครงการหลวง: เขตฝน และคาดการณ์ฝนหน้าแล้งกับวันที่ฝนเริ่มตกต่อเนื่องหลังปีเอลนีโญและลานีญา">
+<meta name="description" content="ฝนในพื้นที่ศูนย์โครงการหลวง: เขตฝน และฝนหน้าแล้งกับวันที่ฝนเริ่มตกต่อเนื่องหลังปีเอลนีโญและลานีญาที่ผ่านมา">
 
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,9 +16,9 @@
    COLOUR mountain green header field, white ground, zone pastels on the zone tab, sun-baked orange and monsoon blue on the ENSO tab
    TYPE Prompt for headings and figures + Sarabun for text
    LAYOUT laptop: green band with title, search and tabs; then sheet left, map + list right; phone stacks title, tabs, sheet, map, list */
-:root{color-scheme:light dark;--bandink:#f2f7f3;--bg:#ffffff;--ink:#11241c;--mute:#5a6b63;--line:#e2e8e4;--soft:#f3f6f4;--band:#163d2d;--en:#d9541a;--ln:#1d6ad0;--nm:#5d6b75;--bar:#e6ebe8;--mapbg:#eef3f7}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1512;--ink:#e7efe9;--mute:#9db0a6;--line:#24322b;--soft:#16211c;--band:#10261c;--en:#ff8a50;--ln:#6aaeff;--nm:#b8c4cc;--bar:#26332d;--mapbg:#142029}}
-:root[data-theme=dark]{--bg:#0e1512;--ink:#e7efe9;--mute:#9db0a6;--line:#24322b;--soft:#16211c;--band:#10261c;--en:#ff8a50;--ln:#6aaeff;--nm:#b8c4cc;--bar:#26332d;--mapbg:#142029}
+:root{color-scheme:light dark;--bandink:#f2f7f3;--bg:#ffffff;--ink:#11241c;--mute:#5a6b63;--line:#e2e8e4;--soft:#f3f6f4;--band:#163d2d;--en:#d9541a;--ln:#1d6ad0;--nm:#5d6b75;--bar:#e6ebe8;--mapbg:#eef3f7;--wen:#7a1f05;--wln:#0b3d91}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1512;--ink:#e7efe9;--mute:#9db0a6;--line:#24322b;--soft:#16211c;--band:#10261c;--en:#ff8a50;--ln:#6aaeff;--nm:#b8c4cc;--bar:#26332d;--mapbg:#142029;--wen:#ffb08a;--wln:#9cc8ff}}
+:root[data-theme=dark]{--bg:#0e1512;--ink:#e7efe9;--mute:#9db0a6;--line:#24322b;--soft:#16211c;--band:#10261c;--en:#ff8a50;--ln:#6aaeff;--nm:#b8c4cc;--bar:#26332d;--mapbg:#142029;--wen:#ffb08a;--wln:#9cc8ff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
@@ -62,13 +62,15 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.01em;margin:
 #pe .f.on .k{color:var(--ink);font-weight:600}
 #pe .f.on{box-shadow:inset 0 -3px 0 var(--en)}
 .sum{border:1px solid var(--line);border-top:4px solid var(--sc);border-radius:12px;padding:16px 18px 14px;background:color-mix(in srgb,var(--sc) 4%,var(--bg))}
-.sh{font-family:Prompt,Sarabun,sans-serif;font-size:18px;font-weight:600;margin-bottom:30px}
+.sh{font-family:Prompt,Sarabun,sans-serif;font-size:18px;font-weight:600;margin-bottom:54px}
 .sh small{display:block;font-family:Sarabun,sans-serif;font-size:14px;font-weight:400;color:var(--mute)}
 .tl{position:relative;display:grid;grid-template-columns:3fr 3fr 2fr;gap:3px;height:44px}
 .sg{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;font-size:14px;white-space:nowrap;overflow:hidden}
 .sg.on{background:var(--soft);color:var(--mute);justify-content:flex-end;padding-right:8px;font-size:13px}
 .mk{position:absolute;top:-6px;bottom:-6px;width:0;border-left:3px solid var(--sc)}
 .mk.n{border-left:2px dashed var(--nm)}
+.mk.w{border-left:3px dotted var(--wen);top:-26px}.mk.w.ln{border-left-color:var(--wln)}
+.tg.w{top:-48px;color:var(--wen)}.tg.w.ln{color:var(--wln)}
 .tg{position:absolute;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;color:var(--sc);top:-26px}
 .tg.n{top:auto;bottom:-46px;color:var(--mute);font-weight:500}
 .tm{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));font-size:13px;color:var(--mute);margin:4px 0 0}
@@ -132,7 +134,7 @@ dt{color:var(--mute)}dd{margin:0;font-weight:500}
 .note b{color:var(--ink)}
 @media(max-width:900px){.top .wrap,.main,.lower{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1100px) and (min-width:601px){#pe .figs{grid-template-columns:repeat(2,minmax(0,1fr))}#pe .f:nth-child(3){padding-left:0}#pe .f:nth-child(2){border-right:0}}
-@media(max-width:600px){.wg{grid-template-columns:minmax(0,1fr)}.sxs{grid-template-columns:minmax(0,1fr)}.sx,.sx:first-child{padding-left:0;border-right:0;border-bottom:1px solid var(--line)}.sg{font-size:12.5px}.sg.on{color:transparent}.sg b{display:none}.figs,#pe .figs{grid-template-columns:minmax(0,1fr)}.f,.f:first-child{padding-left:0;border-right:0}.fig{height:270px}table{font-size:13.5px}th,td{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 80px 46px}.tabs a{flex:1;text-align:center;padding:11px 8px;font-size:15.5px}}
+@media(max-width:600px){.wg{grid-template-columns:minmax(0,1fr)}.sxs{grid-template-columns:minmax(0,1fr)}.sx,.sx:first-child{padding-left:0;border-right:0;border-bottom:1px solid var(--line)}.sg{font-size:12.5px}.sg.on{color:transparent}.sg .r{display:none}.figs,#pe .figs{grid-template-columns:minmax(0,1fr)}.f,.f:first-child{padding-left:0;border-right:0}.fig{height:270px}table{font-size:13.5px}th,td{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 80px 46px}.tabs a{flex:1;text-align:center;padding:11px 8px;font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -289,7 +291,7 @@ function ensoTab(){sheet();
 }
 function sheet(){const s=cur,G=s.G[sc],n=G.Y.length,O=s.ON,od=sc==="en"?O.de:O.dl,om=sc==="en"?O.me:O.ml,oc=sc==="en"?O.ce:O.cl;
   const seg=(m,lab)=>{const x=s.M[m],p=sc==="en"?x.pe:x.pl,v=sc==="en"?x.e:x.l,c=sc==="en"?x.ce:x.cl,bg=col(p),dark=Math.abs(p)>22;
-    return {bar:`<div class="sg" style="background:${bg};color:${dark?"#fff":"#11241c"}">${MET[m].r} <b>${pc(p)}</b></div>`,
+    return {bar:`<div class="sg" style="background:${bg};color:${dark?"#fff":"#11241c"}"><span class="r">${MET[m].r}</span> <b>${p<0?"น้อย":"มาก"}กว่าปกติ ${Math.abs(Math.round(p))}%</b></div>`,
       card:`<div class="sx"><div class="k">${lab} (${MET[m].r})</div><div class="v" style="color:${Math.round(p)<=-10?"var(--en)":Math.round(p)>=10?"var(--ln)":"var(--ink)"}">${rainV(p)}${Math.abs(Math.round(p))>=10?` (${Math.abs(Math.round(p))}%)`:""}</div><div class="d">เฉลี่ย <b>${fmt(v)} มม.</b> ปกติ ${fmt(x.n)} มม.${Math.abs(Math.round(p))<10?` (${pc(p)})`:""}</div><div class="d m">${p<0?`ต่ำกว่าปกติ ${c}`:`ต่ำกว่าปกติเพียง ${c}`} ใน ${n} ครั้ง</div></div>`}};
   const A=seg("nj","ฝนต้นหน้าแล้ง"),B=seg("fa","ฝนปลายหน้าแล้ง");
   const oc2=`<div class="sx"><div class="k">ฝนเริ่มตกต่อเนื่อง</div><div class="v" style="color:${od>=4?"var(--en)":od<=-4?"var(--ln)":"var(--ink)"}">ราว ${dstr(om)}</div><div class="d"><b>${onV(od)}</b> ปกติ ${dstr(O.mn)}</div><div class="d m">เริ่มช้ากว่าปกติ ${oc} ใน ${n} ครั้ง</div></div>`;
@@ -307,7 +309,7 @@ function sheet(){const s=cur,G=s.G[sc],n=G.Y.length,O=s.ON,od=sc==="en"?O.de:O.d
     <div class="wg">${wcell("nj",sc==="en"?"ฝน พ.ย.–ม.ค. ต่ำสุด":"ฝน พ.ย.–ม.ค. สูงสุด")}${wcell("fa",sc==="en"?"ฝน ก.พ.–เม.ย. ต่ำสุด":"ฝน ก.พ.–เม.ย. สูงสุด")}
     <div><div class="k">${sc==="en"?"ฝนเริ่มตกต่อเนื่องช้าที่สุด":"ฝนเริ่มตกต่อเนื่องเร็วที่สุด"}</div><div class="v">${dstr(OA[jo])} <small style="color:${dw>0?"var(--en)":"var(--ln)"}">(${onV(dw)})</small></div><div class="d m">ฤดูแล้ง ${SL(G.Y[jo])}</div></div></div>
     ${sc==="en"&&dw>=4?`<div class="d" style="margin-top:6px">ถ้าเจอแบบปีที่แย่ที่สุด ควรมีน้ำสำรองพอใช้ถึงราว <b>${dstr(OA[jo])}</b></div>`:""}</div>`;
-  const head=sc==="en"?`คาดการณ์ฤดูแล้ง 2569/70 ของศูนย์นี้ <small>จากฤดูแล้งหลังปีเอลนีโญ ${n} ครั้งที่ผ่านมา</small>`:`ฤดูแล้งหลังปีลานีญา ศูนย์นี้มักเจอ <small>จาก ${n} ครั้งที่ผ่านมา</small>`;
+  const head=sc==="en"?`ฤดูแล้งหลังปีเอลนีโญที่ผ่านมา ศูนย์นี้เจออะไรบ้าง <small>ค่าเฉลี่ยจาก ${n} ครั้งที่ผ่านมา · ปีนี้เป็นปีเอลนีโญ ใช้เป็นแนวทางเตรียมรับมือ</small>`:`ฤดูแล้งหลังปีลานีญาที่ผ่านมา ศูนย์นี้เจออะไรบ้าง <small>ค่าเฉลี่ยจาก ${n} ครั้งที่ผ่านมา</small>`;
   $("sheet").innerHTML=`<h2>${esc(s.n)}</h2>
   <div class="where">จ.${esc(s.p)} · สูงประมาณ ${fmt(s.el)} ม. · <span class="zone" style="background:${ZC[s.z-1]}">เขตฝน ${s.z}</span></div>
   <div class="seg" id="scn" role="group" aria-label="เลือกสถานการณ์">${Object.keys(SCN).map(k=>`<button data-s="${k}" aria-pressed="${k===sc}">${SCN[k].l}${k==="en"?" (ปีนี้)":""}</button>`).join("")}</div>
@@ -315,11 +317,12 @@ function sheet(){const s=cur,G=s.G[sc],n=G.Y.length,O=s.ON,od=sc==="en"?O.de:O.d
     <div class="sh">${head}</div>
     <div class="tl">${A.bar}${B.bar}<div class="sg on">ฝนเริ่มตกต่อเนื่อง</div>
       <i class="mk n" style="left:${xp(O.mn)}%"></i><i class="mk s" style="left:${xp(om)}%"></i>
-      <span class="tg s" style="left:${xp(om)}%">${dstr(om)}</span><span class="tg n" style="left:${xp(O.mn)}%">ปกติ ${dstr(O.mn)}</span></div>
+      <i class="mk w ${sc}" style="left:${xp(OA[jo])}%"></i>
+      <span class="tg s" style="left:${xp(om)}%">เฉลี่ย ${dstr(om)}</span><span class="tg w ${sc}" style="left:${xp(OA[jo])}%">${sc==="en"?"แย่สุด":"เร็วสุด"} ${dstr(OA[jo])}</span><span class="tg n" style="left:${xp(O.mn)}%">ปกติ ${dstr(O.mn)}</span></div>
     <div class="tm">${DM.map(t=>`<span>${t}</span>`).join("")}</div>
     <div class="sxs">${A.card}${B.card}${oc2}</div>
     ${wc}
-    <p class="act">${act}<br><span style="color:var(--mute);font-size:14px">${sc==="en"?"คาดการณ์จากสถิติฝนในอดีต ไม่ใช่การพยากรณ์อากาศรายวัน ควรติดตามประกาศของกรมอุตุนิยมวิทยาประกอบ":"ค่าเฉลี่ยจากสถิติฝนในอดีต"}</span></p>
+    <p class="act">${act}<br><span style="color:var(--mute);font-size:14px">${sc==="en"?"สถิติจากฤดูแล้งในอดีต ไม่ใช่การคาดการณ์หรือพยากรณ์อากาศ ควรติดตามประกาศของกรมอุตุนิยมวิทยาประกอบ":"ค่าเฉลี่ยจากสถิติฝนในอดีต"}</span></p>
   </div>
   <h3 style="margin-top:28px">ฝนรายเดือน พ.ย.–มิ.ย. และวันที่ฝนเริ่มตกต่อเนื่อง</h3>
   <div class="cap">เส้นทึบ = ฝนเฉลี่ยรายเดือน · เส้นประแนวตั้ง = วันที่ฝนเริ่มตกต่อเนื่องเฉลี่ยของแต่ละกลุ่ม</div>
